@@ -33,7 +33,7 @@ components:
     name: Terraform provider configuration
     repo_relative_path: providers.tf
     evidence:
-      - EVID-006
+      - EVID-008
     file_id: FILE-005
   - id: COMP-006
     type: automation

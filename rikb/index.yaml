@@ -49,6 +49,11 @@ entities:
     path: entities/components.yaml
     status: observed
 artifacts:
+  - path: snapshots/2026_12_13/refresh-client-config-20261213T195826Z/checkpoint.yaml
+    artifact_type: snapshot
+    purpose: Source and static validation results for the Key Vault identity fix.
+    retrieval:
+      default_retrieval: false
   - path: evidence/terraform-naming.yaml
     artifact_type: evidence
     purpose: Personal naming changes and offline validation against fork main.

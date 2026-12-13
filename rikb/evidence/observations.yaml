@@ -42,3 +42,11 @@ observations:
     quote_or_summary: Shell script is present at the cited revision.
     observed_at: '2026-12-13T19:40:12Z'
     confidence: High
+  - id: EVID-008
+    type: infrastructure
+    source_id: SRC-008
+    quote_or_summary: The AzureRM client config supplies the tenant ID and object ID
+      referenced by the Key Vault. Root Terraform validation passed.
+    observed_at: '2026-12-13T19:58:26Z'
+    confidence: High
+    verification_artifact: snapshots/2026_12_13/refresh-client-config-20261213T195826Z/checkpoint.yaml

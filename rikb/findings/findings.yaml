@@ -2,14 +2,16 @@
 findings:
   - id: FIND-001
     dimension: IaC validation
-    observation: The Key Vault references an undeclared azurerm_client_config.current
-      data source.
-    interpretation: Terraform cannot validate the root module. The same diagnostics
-      occur on the original main.
+    observation: At the baseline revision the Key Vault referenced an undeclared
+      azurerm_client_config.current data source.
+    resolution: The provider configuration declares the data source and the root
+      module passes static validation.
     evidence:
       - EVID-003
+      - EVID-008
     verification_artifact: evidence/terraform-naming.yaml
     severity: high
     priority: high
-    status: verified
+    status: resolved
+    resolved_at: '2026-12-13T19:58:26Z'
     created_at: '2026-12-13T19:41:47+00:00'

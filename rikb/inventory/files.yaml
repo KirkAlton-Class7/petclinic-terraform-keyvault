@@ -31,10 +31,10 @@ source_files:
   - id: FILE-005
     repo_relative_path: providers.tf
     role: Terraform provider configuration
-    size_bytes: 77
-    git_blob: 300bfc9c4a43fc74069336778e75d6fc8acc62e8
+    size_bytes: 122
+    git_blob: 0d40cbed25ab66de6b1678b888ca6ed01295876d
     evidence:
-      - EVID-006
+      - EVID-008
   - id: FILE-006
     repo_relative_path: create-backend.sh
     role: Shell script

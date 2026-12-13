@@ -4,4 +4,6 @@ remediations:
     finding_id: FIND-001
     objective: Review the intended Key Vault tenant and object identity, declare
       the appropriate data source, then revalidate.
-    status: proposed
+    status: resolved
+    evidence: EVID-008
+    source_commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591

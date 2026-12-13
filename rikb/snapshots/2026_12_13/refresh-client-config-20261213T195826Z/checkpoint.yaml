@@ -1,0 +1,27 @@
+---
+execution_id: refresh-client-config-20261213T195826Z
+predecessor: bootstrap-20261213T194012883848Z
+source_commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591
+recorded_at: '2026-12-13T19:58:26Z'
+finding: FIND-001
+remediation: REM-001
+evidence: EVID-008
+provider_source:
+  repo_relative_path: providers.tf
+  git_blob: 0d40cbed25ab66de6b1678b888ca6ed01295876d
+  data_source: data.azurerm_client_config.current
+consumer:
+  repo_relative_path: main.tf
+  resource: azurerm_key_vault.kv
+validation:
+  backend_initialized: false
+  terraform_version: 1.17.1
+  providers:
+    azurerm: 3.117.1
+    random: 3.9.1
+  format_check: passed
+  terraform_validate:
+    valid: true
+    errors: 0
+    warnings: 0
+  scope: Static Terraform configuration. Azure authorization and deployment were outside scope.

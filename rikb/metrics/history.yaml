@@ -5,3 +5,8 @@ events:
     source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
     snapshot: snapshots/2026_12_13/bootstrap-20261213T194012883848Z/checkpoint.yaml
     event: Initial local repository knowledge baseline
+  - execution_id: refresh-client-config-20261213T195826Z
+    date: '2026-12-13T19:58:26Z'
+    source_commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591
+    snapshot: snapshots/2026_12_13/refresh-client-config-20261213T195826Z/checkpoint.yaml
+    event: Resolved the Key Vault data-source validation finding

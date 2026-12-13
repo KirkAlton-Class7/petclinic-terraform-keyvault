@@ -1,7 +1,7 @@
 ---
 schema: rikb-validation.v1
 status: current
-execution_id: bootstrap-20261213T194012883848Z
+execution_id: refresh-client-config-20261213T195826Z
 latest_checks:
   - tool: tools/rikb_health_check.py
     exit_code: 0
@@ -13,10 +13,8 @@ latest_checks:
   - tool: tools/rikb_validate_retrieval_policy.py
     exit_code: 0
     warnings: []
-  - check: Referenced source IDs and installed SHA-256 fingerprints
+  - check: Terraform formatting and root module validation
     result: passed
-    managed_file_count: 106
-    defined_ids: 44
+    verification_artifact: snapshots/2026_12_13/refresh-client-config-20261213T195826Z/checkpoint.yaml
 unresolved_references: []
-scope: Static project knowledge and installed framework. Application and cloud workloads
-  were not run.
+scope: Branch RIKB and Terraform syntax and provider schema validation.

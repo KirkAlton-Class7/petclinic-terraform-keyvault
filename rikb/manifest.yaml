@@ -5,23 +5,25 @@ repository:
   name: petclinic-terraform-keyvault
   repo_root_anchor: ${runtime:repo_root}
   branch: kirk-alton
-  commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591
   retrieval_policy: retrieval-policy.yaml
   path_policy: path-policy.yaml
 analysis:
-  execution_id: bootstrap-20261213T194012883848Z
-  execution_mode: bootstrap
-  analysis_date: '2026-12-13T19:40:12Z'
+  execution_id: refresh-client-config-20261213T195826Z
+  execution_mode: refresh
+  analysis_date: '2026-12-13T19:58:26Z'
   ontology_version: '1.0'
   agent: Codex
-  scope: Representative static analysis of committed sources and installed framework inventory
+  scope: Key Vault client identity and root Terraform static validation
 statistics:
   entities: 7
   findings: 1
   risks: 0
   remediations: 1
-  evidence_items: 7
+  evidence_items: 8
 generated_artifacts:
+  - path: snapshots/2026_12_13/refresh-client-config-20261213T195826Z/checkpoint.yaml
+    type: snapshot
   - path: evidence/terraform-naming.yaml
     type: evidence
   - path: README.md
@@ -261,4 +263,8 @@ analysis_history:
     date: '2026-12-13T19:40:12Z'
     commit: 1c2f996228796b6d61a640481a2605dea8adf74b
     summary: Initial source and framework baseline
-last_updated: '2026-12-13T19:40:12Z'
+  - execution_id: refresh-client-config-20261213T195826Z
+    date: '2026-12-13T19:58:26Z'
+    commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591
+    summary: Resolved FIND-001 by verifying the root module with the client config declared.
+last_updated: '2026-12-13T19:58:26Z'

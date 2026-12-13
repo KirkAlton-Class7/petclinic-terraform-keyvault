@@ -1,5 +1,2 @@
 ---
-prioritized_remediations:
-  - REM-001
-next_verification: Validate the root module with the selected providers before
-  planning a deployment.
+prioritized_remediations: []

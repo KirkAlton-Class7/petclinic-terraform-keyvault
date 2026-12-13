@@ -3,4 +3,5 @@ finding_evidence:
   - finding_id: FIND-001
     evidence_ids:
       - EVID-003
+      - EVID-008
     verification_artifact: evidence/terraform-naming.yaml

@@ -47,3 +47,10 @@ sources:
       - EVID-007
     repo_relative_path: create-backend.sh
     git_blob: a8c0a5d4bc606486aa6404aced11df53ddb2a60c
+  - id: SRC-008
+    type: infrastructure
+    version_or_commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591
+    related_evidence:
+      - EVID-008
+    repo_relative_path: providers.tf
+    git_blob: 0d40cbed25ab66de6b1678b888ca6ed01295876d

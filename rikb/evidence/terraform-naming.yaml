@@ -34,3 +34,8 @@ offline_validation:
     - 317
     - 318
   deployment: No plan or apply.
+resolution:
+  source_commit: 699fac9ef59e6fa38f15fbad21b4f24fcd576591
+  scope: kirk-alton
+  evidence: EVID-008
+  verification_artifact: snapshots/2026_12_13/refresh-client-config-20261213T195826Z/checkpoint.yaml
