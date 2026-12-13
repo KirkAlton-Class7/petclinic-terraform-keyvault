@@ -1,0 +1,36 @@
+---
+schema: petclinic.terraform-naming.v1
+source_branch: kirk-alton
+original_main: 459fe3c9a780c4f7fac0fa15a9da850dd2d15310
+source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+sources:
+  - repo_relative_path: main.tf
+    git_blob: 66a5b49a9abae373987c778106bb607d40d19064
+  - repo_relative_path: variables.tf
+    git_blob: fb727326857a10ee669210171092fadca9505b78
+  - repo_relative_path: locals.tf
+    git_blob: 6afecd22f48984d074ad18d02464725e8cfac487
+  - repo_relative_path: naming-helpers.tf
+    git_blob: ac46d06b07abeec37d940af3e4de29c05750f8de
+naming:
+  prefix: Application and environment inputs form local.name_prefix.
+  suffix: main.tf defines local.suffix from random_string.suffix for selected
+    names.
+  vault: The prefixed key_vault_name has hyphens removed, then is truncated to
+    24 characters. No random suffix is added to the vault name.
+  helpers: The random_id in naming-helpers.tf feeds local.bucket_suffix. No storage
+    resource uses that local at this revision.
+offline_validation:
+  backend: false
+  provider_versions:
+    azurerm: 3.117.1
+    random: 3.9.1
+  terraform_fmt: Passed on all four source files.
+  terraform_validate: Failed with the same diagnostics on main and the personal
+    branch.
+  missing_data_source: data.azurerm_client_config.current
+  affected_lines:
+    - 309
+    - 317
+    - 318
+  deployment: No plan or apply.

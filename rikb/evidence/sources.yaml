@@ -1,0 +1,49 @@
+---
+sources:
+  - id: SRC-001
+    type: git_metadata
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-001
+  - id: SRC-002
+    type: documentation
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-002
+    repo_relative_path: README.md
+    git_blob: 250ca6772313b78941b8d6f841da237584003bbb
+  - id: SRC-003
+    type: infrastructure
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-003
+    repo_relative_path: main.tf
+    git_blob: 66a5b49a9abae373987c778106bb607d40d19064
+  - id: SRC-004
+    type: infrastructure
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-004
+    repo_relative_path: outputs.tf
+    git_blob: 7b846e19ee33e826e6d0e9f62e168905d06254af
+  - id: SRC-005
+    type: infrastructure
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-005
+    repo_relative_path: versions.tf
+    git_blob: 48d0ee145878fc062c5604cee54b947f03911b83
+  - id: SRC-006
+    type: infrastructure
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-006
+    repo_relative_path: providers.tf
+    git_blob: 300bfc9c4a43fc74069336778e75d6fc8acc62e8
+  - id: SRC-007
+    type: automation
+    version_or_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+    related_evidence:
+      - EVID-007
+    repo_relative_path: create-backend.sh
+    git_blob: a8c0a5d4bc606486aa6404aced11df53ddb2a60c

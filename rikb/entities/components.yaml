@@ -1,0 +1,44 @@
+---
+components:
+  - id: COMP-001
+    type: documentation
+    name: Project README
+    repo_relative_path: README.md
+    evidence:
+      - EVID-002
+    file_id: FILE-001
+  - id: COMP-002
+    type: infrastructure
+    name: Terraform configuration
+    repo_relative_path: main.tf
+    evidence:
+      - EVID-003
+    file_id: FILE-002
+  - id: COMP-003
+    type: infrastructure
+    name: Terraform output declarations
+    repo_relative_path: outputs.tf
+    evidence:
+      - EVID-004
+    file_id: FILE-003
+  - id: COMP-004
+    type: infrastructure
+    name: Terraform version constraints
+    repo_relative_path: versions.tf
+    evidence:
+      - EVID-005
+    file_id: FILE-004
+  - id: COMP-005
+    type: infrastructure
+    name: Terraform provider configuration
+    repo_relative_path: providers.tf
+    evidence:
+      - EVID-006
+    file_id: FILE-005
+  - id: COMP-006
+    type: automation
+    name: Shell script
+    repo_relative_path: create-backend.sh
+    evidence:
+      - EVID-007
+    file_id: FILE-006

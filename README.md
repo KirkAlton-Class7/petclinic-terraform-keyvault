@@ -1,5 +1,7 @@
 # 🚀 Azure Terraform Setup Guide (Backend + Key Vault + Pipeline)
 
+**Kirk's branch:** [Terraform naming changes and validation status](rikb/README.md)
+
 This guide provides the exact sequence to initialize your Azure
 infrastructure, secure your secrets in Key Vault, and configure Azure
 DevOps to deploy the PetClinic application.

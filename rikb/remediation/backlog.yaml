@@ -1,0 +1,7 @@
+---
+remediations:
+  - id: REM-001
+    finding_id: FIND-001
+    objective: Review the intended Key Vault tenant and object identity, declare
+      the appropriate data source, then revalidate.
+    status: proposed

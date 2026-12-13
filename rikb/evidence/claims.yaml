@@ -1,0 +1,114 @@
+---
+claims:
+  - id: CLAIM-001
+    statement: Project README is tracked at README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-002
+    evidence_ids:
+      - EVID-002
+    verification_ids:
+      - VERIF-001
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-002
+    statement: Terraform configuration is tracked at main.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-003
+    evidence_ids:
+      - EVID-003
+    verification_ids:
+      - VERIF-002
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-003
+    statement: Terraform output declarations is tracked at outputs.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-004
+    evidence_ids:
+      - EVID-004
+    verification_ids:
+      - VERIF-003
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-004
+    statement: Terraform version constraints is tracked at versions.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-005
+    evidence_ids:
+      - EVID-005
+    verification_ids:
+      - VERIF-004
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-005
+    statement: Terraform provider configuration is tracked at providers.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-006
+    evidence_ids:
+      - EVID-006
+    verification_ids:
+      - VERIF-005
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-006
+    statement: Shell script is tracked at create-backend.sh.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-007
+    evidence_ids:
+      - EVID-007
+    verification_ids:
+      - VERIF-006
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-007
+    statement: The source revision contains 15 regular tracked files.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-001
+    evidence_ids:
+      - EVID-001
+    verification_ids:
+      - VERIF-007
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
+  - id: CLAIM-008
+    statement: The README introduction mentions Azure, Terraform, infrastructure.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-002
+    evidence_ids:
+      - EVID-002
+    verification_ids:
+      - VERIF-008
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T19:40:12Z'
+      valid_for_source_commit: 1c2f996228796b6d61a640481a2605dea8adf74b
