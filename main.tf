@@ -2,7 +2,7 @@
 # RESOURCE GROUP
 ############################################
 resource "azurerm_resource_group" "rg" {
-  name     = var.resource_group_name
+  name     = "${local.name_prefix}-${var.resource_group_name}"
   location = var.location
 }
 
@@ -23,21 +23,21 @@ locals {
 # NETWORKING
 ############################################
 resource "azurerm_virtual_network" "vnet" {
-  name                = var.vnet_name
+  name                = "${local.name_prefix}-${var.vnet_name}"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   address_space       = ["10.0.0.0/16"]
 }
 
 resource "azurerm_subnet" "app_subnet" {
-  name                 = "AppSubnet"
+  name                 = "${local.name_prefix}-AppSubnet"
   resource_group_name  = azurerm_resource_group.rg.name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = ["10.0.1.0/24"]
 }
 
 resource "azurerm_subnet" "db_subnet" {
-  name                 = "DbSubnet"
+  name                 = "${local.name_prefix}-DbSubnet"
   resource_group_name  = azurerm_resource_group.rg.name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = ["10.0.2.0/24"]
@@ -52,7 +52,7 @@ resource "azurerm_subnet" "db_subnet" {
 }
 
 resource "azurerm_subnet" "apim_subnet" {
-  name                 = "ApimSubnet"
+  name                 = "${local.name_prefix}-ApimSubnet"
   resource_group_name  = azurerm_resource_group.rg.name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = ["10.0.3.0/24"]
@@ -62,7 +62,7 @@ resource "azurerm_subnet" "apim_subnet" {
 # NSG FOR APIM
 ############################################
 resource "azurerm_network_security_group" "apim_nsg" {
-  name                = "apim-nsg"
+  name                = "${local.name_prefix}-apim-nsg"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
 
@@ -100,7 +100,7 @@ resource "azurerm_subnet_network_security_group_association" "apim_nsg_assoc" {
 # NAT GATEWAY
 ############################################
 resource "azurerm_public_ip" "nat_pip" {
-  name                = "nat-ip-${local.suffix}"
+  name                = "${local.name_prefix}-nat-ip-${local.suffix}"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   allocation_method   = "Static"
@@ -108,7 +108,7 @@ resource "azurerm_public_ip" "nat_pip" {
 }
 
 resource "azurerm_nat_gateway" "nat_gw" {
-  name                = "nat-${local.suffix}"
+  name                = "${local.name_prefix}-nat-${local.suffix}"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   sku_name            = "Standard"
@@ -140,16 +140,16 @@ resource "azurerm_private_dns_zone_virtual_network_link" "dns_link" {
 }
 
 resource "azurerm_postgresql_flexible_server" "db" {
-  name                   = "db-${local.suffix}"
-  resource_group_name    = azurerm_resource_group.rg.name
-  location               = azurerm_resource_group.rg.location
-  version                = "14"
-  delegated_subnet_id    = azurerm_subnet.db_subnet.id
-  private_dns_zone_id    = azurerm_private_dns_zone.postgres_dns.id
-  administrator_login    = "petadmin"
-  administrator_password = var.admin_password
-  sku_name               = "B_Standard_B1ms"
-  storage_mb             = 32768
+  name                          = "${local.name_prefix}-db-${local.suffix}"
+  resource_group_name           = azurerm_resource_group.rg.name
+  location                      = azurerm_resource_group.rg.location
+  version                       = "14"
+  delegated_subnet_id           = azurerm_subnet.db_subnet.id
+  private_dns_zone_id           = azurerm_private_dns_zone.postgres_dns.id
+  administrator_login           = "petadmin"
+  administrator_password        = var.admin_password
+  sku_name                      = "B_Standard_B1ms"
+  storage_mb                    = 32768
   public_network_access_enabled = false
 
   depends_on = [azurerm_private_dns_zone_virtual_network_link.dns_link]
@@ -166,7 +166,7 @@ resource "azurerm_postgresql_flexible_server_database" "petclinic" {
 # INTERNAL LOAD BALANCER
 ############################################
 resource "azurerm_lb" "lb" {
-  name                = "lb-${local.suffix}"
+  name                = "${local.name_prefix}-lb-${local.suffix}"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   sku                 = "Standard"
@@ -180,12 +180,12 @@ resource "azurerm_lb" "lb" {
 }
 
 resource "azurerm_lb_backend_address_pool" "pool" {
-  name            = "backend-pool"
+  name            = "${local.name_prefix}-backend-pool"
   loadbalancer_id = azurerm_lb.lb.id
 }
 
 resource "azurerm_lb_probe" "probe" {
-  name                = "tcp-probe"
+  name                = "${local.name_prefix}-tcp-probe"
   loadbalancer_id     = azurerm_lb.lb.id
   protocol            = "Tcp"
   port                = 9966
@@ -194,7 +194,7 @@ resource "azurerm_lb_probe" "probe" {
 }
 
 resource "azurerm_lb_rule" "rule" {
-  name                           = "http-rule"
+  name                           = "${local.name_prefix}-http-rule"
   loadbalancer_id                = azurerm_lb.lb.id
   protocol                       = "Tcp"
   frontend_port                  = 80
@@ -208,13 +208,13 @@ resource "azurerm_lb_rule" "rule" {
 # VM SCALE SET
 ############################################
 resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
-  name                = "vmss-${local.suffix}"
-  resource_group_name = azurerm_resource_group.rg.name
-  location            = azurerm_resource_group.rg.location
-  sku                 = "Standard_D2s_v3"
-  instances           = 1
-  admin_username      = "azureuser"
-  admin_password      = var.admin_password
+  name                            = "${local.name_prefix}-vmss-${local.suffix}"
+  resource_group_name             = azurerm_resource_group.rg.name
+  location                        = azurerm_resource_group.rg.location
+  sku                             = "Standard_D2s_v3"
+  instances                       = 1
+  admin_username                  = "azureuser"
+  admin_password                  = var.admin_password
   disable_password_authentication = false
 
   source_image_reference {
@@ -253,7 +253,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
 # CUSTOM SCRIPT (PETCLINIC)
 ############################################
 resource "azurerm_virtual_machine_scale_set_extension" "petclinic" {
-  name                         = "install-petclinic"
+  name                         = "${local.name_prefix}-install-petclinic"
   virtual_machine_scale_set_id = azurerm_linux_virtual_machine_scale_set.vmss.id
   publisher                    = "Microsoft.Azure.Extensions"
   type                         = "CustomScript"
@@ -268,12 +268,12 @@ resource "azurerm_virtual_machine_scale_set_extension" "petclinic" {
 # API MANAGEMENT
 ############################################
 resource "azurerm_api_management" "apim" {
-  name                = "apim-${local.suffix}"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
-  publisher_name      = "PetClinic"
-  publisher_email     = "admin@contoso.com"
-  sku_name            = "Developer_1"
+  name                 = "${local.name_prefix}-apim-${local.suffix}"
+  location             = azurerm_resource_group.rg.location
+  resource_group_name  = azurerm_resource_group.rg.name
+  publisher_name       = "PetClinic"
+  publisher_email      = "admin@contoso.com"
+  sku_name             = "Developer_1"
   virtual_network_type = "External"
 
   virtual_network_configuration {
@@ -286,7 +286,7 @@ resource "azurerm_api_management" "apim" {
 }
 
 resource "azurerm_api_management_api" "petclinic_api" {
-  name                = "petclinic-rest"
+  name                = "${local.name_prefix}-petclinic-rest"
   api_management_name = azurerm_api_management.apim.name
   resource_group_name = azurerm_resource_group.rg.name
   revision            = "1"
@@ -302,7 +302,7 @@ resource "azurerm_api_management_api" "petclinic_api" {
 }
 
 resource "azurerm_key_vault" "kv" {
-  name                        = var.key_vault_name
+  name                        = substr(replace("${local.name_prefix}-${var.key_vault_name}", "-", ""), 0, 24)
   location                    = azurerm_resource_group.rg.location
   resource_group_name         = azurerm_resource_group.rg.name
   enabled_for_disk_encryption = true
